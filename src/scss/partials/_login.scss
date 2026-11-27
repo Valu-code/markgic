@@ -19,7 +19,7 @@
   // como si tuviera menos opacidad. La ruta sale desde css/style.css, por eso "../img/"
   background-image:
     linear-gradient(rgba($primary, 0.35), rgba($primary, 0.35)),
-    url("../img/carta-login.png");
+    url("../media/img/carta-login.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

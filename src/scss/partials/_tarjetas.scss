@@ -10,10 +10,12 @@
     margin-bottom: 0.75rem;
   }
 
-  // Las tres fotos con el mismo tamaño, aunque los originales sean distintos
+  // Las tres fotos con el mismo tamaño.
+  // height: auto anula el height="600" del HTML, que solo sirve para reservar el hueco
   img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: $border-radius-lg;

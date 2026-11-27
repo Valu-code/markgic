@@ -40,4 +40,21 @@ document.addEventListener("DOMContentLoaded", () => {
       form.classList.add("was-validated");
     }, false);
   }
+
+  // === 3. SONIDO DE ESTRELLAS AL PULSAR "VER CATÁLOGO" ===
+  const botonCatalogo = document.getElementById("ver-catalogo");
+  const sonidoEstrellas = document.getElementById("sonido-estrellas");
+
+  // Solo si esta página tiene el botón y el sonido (el login no los tiene)
+  if (botonCatalogo && sonidoEstrellas) {
+    sonidoEstrellas.volume = 0.6;
+
+    botonCatalogo.addEventListener("click", () => {
+      // Vuelvo al principio por si se pulsa varias veces seguidas
+      sonidoEstrellas.currentTime = 0;
+
+      // Si el navegador no puede reproducirlo, no pasa nada
+      sonidoEstrellas.play().catch(() => {});
+    });
+  }
 });

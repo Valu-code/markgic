@@ -1,0 +1,46 @@
+// ==============================
+// Portada con vídeo de fondo
+// ==============================
+
+.portada {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+
+  // Si el vídeo no carga, se ve el póster de fondo
+  background: url("../media/img/cabecera-poster.webp") center / cover no-repeat;
+
+  // Capa verde encima del vídeo para que el texto se lea bien
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: rgba($verde-oscuro, 0.65);
+  }
+}
+
+// El vídeo ocupa toda la portada, por detrás de todo
+.portada-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// El texto va por encima de la capa verde
+.portada-contenido {
+  position: relative;
+  z-index: 2;
+  color: $white;
+}
+
+// Quien tiene activado "reducir movimiento" ve solo el póster, sin vídeo
+@media (prefers-reduced-motion: reduce) {
+  .portada-video {
+    display: none;
+  }
+}

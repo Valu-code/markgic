@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MarkGic | Compra, vende e intercambia cartas Magic</title>
 
+    <!-- Icono de la pestaña: mi logo en SVG -->
+    <link rel="icon" href="media/img/logo-markgic.svg" type="image/svg+xml">
+
     <!-- Fuentes del UI Kit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +23,8 @@
     <!-- ===== CABECERA ===== -->
     <header class="cabecera bg-primary">
         <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Menú principal">
-            <div class="container">
+            <!-- container-fluid: ocupa todo el ancho, así el logo queda en la esquina -->
+            <div class="container-fluid px-2">
                 <a class="navbar-brand logo" href="index.html">MarkGic</a>
 
                 <!-- Iconos: siempre a la derecha, también en móvil -->
@@ -59,20 +63,27 @@
 
     <!-- ===== CONTENIDO ===== -->
     <main class="flex-grow-1">
-        <!-- Portada -->
-        <section class="portada container text-center py-5">
-            <h1>Encuentra tus cartas Magic</h1>
-            <p class="lead mb-4">Compra, vende e intercambia cartas con otros jugadores</p>
-            <a href="#" class="btn btn-primary">Ver catálogo</a>
+        <!-- Portada con vídeo de fondo -->
+        <section class="portada">
+            <!-- Vídeo decorativo: sin sonido, en bucle y con póster mientras carga -->
+            <video class="portada-video" autoplay muted loop playsinline poster="media/img/cabecera-poster.webp" aria-hidden="true">
+                <source src="media/video/cabecera.mp4" type="video/mp4">
+            </video>
+
+            <div class="portada-contenido container text-center py-5">
+                <h1>Encuentra tus cartas Magic</h1>
+                <p class="lead mb-4">Compra, vende e intercambia cartas con otros jugadores</p>
+                <a href="#" id="ver-catalogo" class="btn btn-secondary">Ver catálogo</a>
+            </div>
         </section>
 
         <!-- Destacados: 1 columna en móvil, 3 en escritorio -->
-        <section class="destacados container pb-5" aria-label="Destacados">
+        <section class="destacados container py-5" aria-label="Destacados">
             <div class="row g-5">
                 <div class="col-12 col-md-4">
                     <article class="tarjeta">
                         <h2 class="h6">Crea tu mazo</h2>
-                        <img src="img/crea-tu-mazo.png" alt="Mano sujetando cartas de Magic sobre una mesa llena de cartas">
+                        <img src="media/img/crear-mazo.webp" width="800" height="600" loading="lazy" alt="Mano sujetando un abanico de cartas de Magic sobre fondo negro">
                         <a href="#" class="d-block mt-2 small">Ver más<span class="visually-hidden"> sobre crear tu mazo</span></a>
                     </article>
                 </div>
@@ -80,7 +91,7 @@
                 <div class="col-12 col-md-4">
                     <article class="tarjeta">
                         <h2 class="h6">Últimas ediciones</h2>
-                        <img src="img/ultimas-ediciones.png" alt="Caja de la edición de Magic de El Hobbit">
+                        <img src="media/img/ultimas-ediciones.webp" width="800" height="600" loading="lazy" alt="Cajas de sobres de la nueva edición de Magic sobre una mesa">
                         <a href="#" class="d-block mt-2 small">Ver más<span class="visually-hidden"> sobre las últimas ediciones</span></a>
                     </article>
                 </div>
@@ -88,12 +99,19 @@
                 <div class="col-12 col-md-4">
                     <article class="tarjeta">
                         <h2 class="h6">Intercambia con otros jugadores</h2>
-                        <img src="img/intercambia.png" alt="Varias cartas de Magic de distintos colores sobre fondo azul">
+                        <img src="media/img/intercambia-cartas.webp" width="800" height="600" loading="lazy" alt="Jugadores sentados a la mesa durante un torneo de cartas">
                         <a href="#" class="d-block mt-2 small">Ver más<span class="visually-hidden"> sobre intercambiar cartas</span></a>
                     </article>
                 </div>
             </div>
         </section>
+
+        <!-- Sonido de estrellas (brillo mágico): suena solo al pulsar "Ver catálogo".
+             Dos formatos: el navegador usa el primero que sepa reproducir -->
+        <audio id="sonido-estrellas" preload="auto">
+            <source src="media/audio/stars.ogg" type="audio/ogg">
+            <source src="media/audio/stars.mp3" type="audio/mpeg">
+        </audio>
     </main>
 
     <!-- ===== PIE ===== -->
